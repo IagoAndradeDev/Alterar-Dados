@@ -7,6 +7,7 @@ import edit from '../../../public/edit.svg'
 
 
 
+
 function Pesquisa() {
   const inputName = useRef()
   const inputNewName = useRef()
@@ -15,6 +16,7 @@ function Pesquisa() {
 
   const [users, setUsers] = useState([])
   const [open, setOpen] = useState(false)
+
 
     async function getUsers(){
       const user = await api.get('users', {
@@ -49,6 +51,7 @@ function Pesquisa() {
           id: id
         }
       })
+      alert('Usuario removido com sucesso!')
       getUsers()
     }
     
@@ -82,7 +85,7 @@ function Pesquisa() {
         </div>
         <div className='w-96 h-96 overflow-y-auto rounded-sm bg-[#ffffff] flex flex-col gap-2 p-5'>
           <p>Usuarios encotrados</p>
-          {users.map((user) => (
+          {users.length > 0 ? (users.map((user) => (
             <div key={user.id} className='w-full h-18 bg-[#e3dde3] rounded-sm flex justify-between p-2'>
               <div className='flex flex-col justify-center'>
               <p>Usuario: {user.name}</p>
@@ -92,10 +95,14 @@ function Pesquisa() {
                 <img className="h-6 hover:cursor-pointer hover:opacity-70 active:opacity-50" src={edit} onClick={() => {setOpen(!open)}}></img>
                 <img className="h-5 hover:cursor-pointer hover:opacity-70 active:opacity-50" src={lixo} onClick={() => {deleteUser(user.id)}} ></img>
               </div>
-               {open && <Menu name={user.name} id={user.id} />}            
+               {open && <Menu name={user.name} id={user.id} />}
             </div>
     
-          ))}
+          ))) : (
+            <div className='w-full h-full bg-[#e3dde3] rounded-sm flex justify-center items-center p-2'>
+              <p className='text-center'>Nenhum usuario encontrado!</p>
+            </div>
+          )}
           
         </div>
       </main>

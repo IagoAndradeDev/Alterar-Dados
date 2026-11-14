@@ -20,8 +20,9 @@ app.get('/users', async (req, res) => {
       const users = await DATA.all()
       res.status(200).json({ message: 'Dados consultados com sucesso!', resultado: users})
     } else {
+      const { name } = req.query
       const user = await DATA.where({ name: req.query.name }).all()
-      res.status(200).json({ message: 'Dados consultados com sucesso!', resultado: user})
+      res.status(200).json({ message: 'Dados consultados com sucesso!', resultado: user.length > 0 ? user : user })
     }
   
   } catch(error) {
@@ -43,12 +44,17 @@ app.delete('/users', async (req, res) => {
 })
 
 app.post('/users', async (req, res) => {
-  const { nome, email, senha } = req.body
-  const user = await DATA.create({
-    name: nome,
-    email: email,
-    password: senha
-  })
+  try {
 
-  res.status(200).json({ message: 'Você cadastrou um novo usuario!', resultado: user })
+    const { nome, email, senha } = req.body
+    const user = await DATA.create({
+      name: nome,
+      email: email,
+      password: senha
+    })
+  
+    res.status(200).json({ message: 'Você cadastrou um novo usuario!', resultado: user })
+  } catch(error){
+      res.status(404).json({message: 'Esse email já foi utilizado!'})
+  }
 })
