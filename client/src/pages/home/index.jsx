@@ -2,6 +2,10 @@ import { useEffect, useState, useRef } from 'react'
 import api from '../../services/api.js'
 import { useFetcher } from 'react-router'
 
+import lixo from '../../../public/lixo.svg'
+import edit from '../../../public/edit.svg'
+
+
 
 function Pesquisa() {
   const inputName = useRef()
@@ -23,23 +27,39 @@ function Pesquisa() {
 
 
     async function updateUser(id) {
+      const newName = inputNewName.current.value
+      const newEmail = inputNewEmail.current.value
+
+      if (newName == '' || newEmail == '') {
+        return alert('Insira os dados antes de fazer atualização!')
+      }
+
       const user = await api.put('users', {
         id: `${id}`,
-        name: inputNewName.current.value,
-        email: inputNewEmail.current.value
+        name: newName,
+        email: newEmail
       })
       getUsers()
       setOpen(false)
+    }
+
+    async function deleteUser(id) {
+      const user = await api.delete('users', {
+        data: {
+          id: id
+        }
+      })
+      getUsers()
     }
     
 
     function Menu({name, id}) {
       return (
         <div className='fixed inset-0 z-50 flex items-center justify-center'>
-          <div className='w-[450px] h-96 flex flex-col justify-center gap-2.5 bg-white p-5 rounded-xl shadow-xl'>
-            <p className='text-center'>Faça suas alteracões</p>
-            <p className='text-center'>Usuario: {name}</p>
-            <p className='text-center'>ID: {id}</p>
+          <div className='w-112.5 h-96 flex flex-col justify-center gap-2.5 bg-white p-5 rounded-xl shadow-xl'>
+            <p className='text-center text-[17px]'>Faça suas alteracões</p>
+            <p className=''>ID: {id}</p>
+            <p className=''>Usuario: {name}</p>
             <div className='flex flex-col gap-2'>
               <input ref={inputNewName} placeholder='Nome' className='w-full h-10 p-4 border rounded-sm'/>
               <input ref={inputNewEmail} placeholder='Email' className='w-full h-10 p-4 border rounded-sm'/>
@@ -63,12 +83,15 @@ function Pesquisa() {
         <div className='w-96 h-96 overflow-y-auto rounded-sm bg-[#ffffff] flex flex-col gap-2 p-5'>
           <p>Usuarios encotrados</p>
           {users.map((user) => (
-            <div key={user.id} className='w-full h-18 bg-[#e3dde3] rounded-sm flex justify-between p-5 '>
+            <div key={user.id} className='w-full h-18 bg-[#e3dde3] rounded-sm flex justify-between p-2'>
               <div className='flex flex-col justify-center'>
               <p>Usuario: {user.name}</p>
               <p>Email: {user.email}</p>
               </div>
-              <button onClick={() => {setOpen(!open)}} className='bg-blue-700 p-1 rounded-sm text-white cursor-pointer hover:opacity-80 active:opacity-50'>Editar</button>
+              <div className='flex flex-col justify-center gap-2'>
+                <img className="h-6 hover:cursor-pointer hover:opacity-70 active:opacity-50" src={edit} onClick={() => {setOpen(!open)}}></img>
+                <img className="h-5 hover:cursor-pointer hover:opacity-70 active:opacity-50" src={lixo} onClick={() => {deleteUser(user.id)}} ></img>
+              </div>
                {open && <Menu name={user.name} id={user.id} />}            
             </div>
     

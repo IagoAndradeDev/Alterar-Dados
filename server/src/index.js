@@ -14,10 +14,19 @@ app.listen(port, () => {
     console.log(`Servidor iniciado! http://localhost:${port}`)
 });
 
-
 app.get('/users', async (req, res) => {
-    const user = await DATA.where({ name: req.query.name }).all()
-    res.status(200).json({ message: 'Dados consultados com sucesso!', resultado: user})
+  try {
+    if (req.query.name == '') {
+      const users = await DATA.all()
+      res.status(200).json({ message: 'Dados consultados com sucesso!', resultado: users})
+    } else {
+      const user = await DATA.where({ name: req.query.name }).all()
+      res.status(200).json({ message: 'Dados consultados com sucesso!', resultado: user})
+    }
+  
+  } catch(error) {
+    console(error)
+  }
 })
 
 app.put('/users' , async (req, res) => {
@@ -26,6 +35,11 @@ app.put('/users' , async (req, res) => {
     email: req.body.email
   })
   res.status(200).json({message: "Atualização feita com sucesso!", resultado: user})
+})
+
+app.delete('/users', async (req, res) => { 
+  const user = await DATA.where({id: req.body.id }).delete()
+  res.status(200).json({message: "Usuario removido com sucess!"})
 })
 
 app.post('/users', async (req, res) => {
