@@ -6,8 +6,6 @@ import lixo from '../../../public/lixo.svg'
 import edit from '../../../public/edit.svg'
 
 
-
-
 function Pesquisa() {
   const inputName = useRef()
   const inputNewName = useRef()
