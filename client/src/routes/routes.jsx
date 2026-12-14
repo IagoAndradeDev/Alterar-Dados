@@ -1,16 +1,16 @@
-import {createBrowserRouter} from "react-router"
+import { createBrowserRouter } from "react-router"
 import Pesquisa from "../pages/home/index.jsx"
 
-
-const router = createBrowserRouter([
+const router = createBrowserRouter(
+  [
     {
-        path: '/',
-        element: <Pesquisa />
-    },
-      {
+      path: '/',
+      element: <Pesquisa />
+    }
+  ],
+  {
     basename: "/Alterar-Dados"
   }
-])
-
+)
 
 export default router
