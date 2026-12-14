@@ -6,7 +6,10 @@ const router = createBrowserRouter([
     {
         path: '/',
         element: <Pesquisa />
-    }
+    },
+      {
+    basename: "/Alterar-Dados"
+  }
 ])
 
 
